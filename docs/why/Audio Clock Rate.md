@@ -16,5 +16,5 @@ From that you end up needing **48kHz * 256 clock cycles per second = 12.288 MHz*
 
 Tables below or [page 38-42](https://cdn.sparkfun.com/datasheets/Dev/Arduino/Shields/WolfsonWM8731.pdf) confirm this. We only are using the DAC, and want 48kHz, so we don't need to touch BOSR, or SR0-3
 
-![alt text](image.png)
+![alt text]()
 ![alt text](Audio%20Codec%20Sampling%20Rate.png)
