@@ -9,6 +9,13 @@
 24 Bit
 Controlled by serial I2C
 The audio codec needs a clock, to sync with, which we input. However this clock must be at 12.288 MHz. [Why?](why/Audio%20Clock%20Rate.md)
+Can input 16, 20, 24, 32 bit audio
+
+Stages seem to be:
+- Initilize Audio Codec w/ settings
+- Tone Selection via Inputs
+- Tone Production
+- Send Tone to Audio Codec
 
 ### Clock:
 ![alt text](Clock%20Pins.png)
