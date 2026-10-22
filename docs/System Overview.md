@@ -7,7 +7,7 @@
 ### Audio Codec Chip:  WM8731
 [Documentation](https://cdn.sparkfun.com/datasheets/Dev/Arduino/Shields/WolfsonWM8731.pdf) and on Altera Docs pg. 55
 24 Bit
-Controlled by serial I2C
+Configured by serial I2C
 The audio codec needs a clock, to sync with, which we input. However this clock must be at 12.288 MHz. [Why?](why/Audio%20Clock%20Rate.md)
 Can input 16, 20, 24, 32 bit audio
 
