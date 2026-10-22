@@ -2,5 +2,5 @@ module synthesizer (
   output logic CLOCK_50, # 50 MHz Clock Input
 
   output logic AUD_XCK # Audio Codec External Chip Clock Input
-  input logic AUD_BLCK # Bit Clock Output
+  input logic AUD_BCLK # Bit Clock Output
 )
