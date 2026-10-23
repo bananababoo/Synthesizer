@@ -10,7 +10,7 @@ The human range of hearing is about 20kHz, however to give some room, cause its 
 
 To perfectly recreate the 24kHz smooth wave, due to the Nyquist-Shannon Sampling Theorem (the cool math fact mentioned earlier), we need to sample at a rate of 48kHz. 
 
-Back in the 80s and 90s, ppl who invented audio equipment realised that they need quite a bit of cycles per audio frame to get rid of noise, and do all the fancy math that a DAC does, so they ended up saying hey everyone lets use 256 clock cycles per noise.
+Back in the 80s and 90s, ppl who invented audio equipment realised that they need quite a bit of clock cycles per audio frame to get rid of noise, and do all the fancy math that a DAC does, so they ended up saying hey everyone lets use 256 clock cycles per noise.
 
 From that you end up needing **48kHz * 256 clock cycles per second = 12.288 MHz**, the clock cycle we need to input into the device!!
 
