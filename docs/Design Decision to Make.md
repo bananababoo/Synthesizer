@@ -1,0 +1,1 @@
+How many bits of audio? 16, 20, 24, 32?
