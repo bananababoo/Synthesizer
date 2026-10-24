@@ -1,7 +1,7 @@
 ## Block Diagram
 To Edit, download the draw.io extension by searching "Draw.io Integration", by Henning Dieteriches in the VSCode Extension Marketplace.
 
-![Alt Text](block_diagram.drawio.svg)
+[![Alt Text](block_diagram.drawio.svg)](block_diagram.drawio.svg)
 
 ## Components
 ### FPGA: Altera DE2-115
