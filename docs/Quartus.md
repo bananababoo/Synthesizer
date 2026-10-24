@@ -1,0 +1,1 @@
+Load quartus with `module load intel/quartus-std/21.1`
