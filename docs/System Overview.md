@@ -5,7 +5,7 @@ To Edit, download the draw.io extension by searching "Draw.io Integration", by H
 [![Alt Text](block_diagram.drawio.svg)](block_diagram.drawio.svg)
 
 ## Components
-### FPGA: Altera DE2-115
+### FPGA: Altera DE2-115 EP4CE115F29C7
 - [Documentation](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=13&No=502&PartNo=4#contents)
 
 ![alt text](FGPA%20Layout.png)
@@ -22,7 +22,18 @@ Stages seem to be:
 - Tone Production
 - Send Tone to Audio Codec
 
+![alt text](Audio%20Codec%20Pins%20and%20Interface.png)
+We only care about DAC (Digital to Analog), and not ADC (Analog to Digital)
+
+XCK is the baseline clock rate, the 12.288 MHz. 
+![Audio Coded Clock Diagram](Audio%20Codec%20Clock%20Diagram.png)
+
+
+
 ### Clock:
+To get the 12.288 MHz needed to run the , we can use a PLL to generate the frequency.
+
+
 ![alt text](Clock%20Pins.png)
 
 ### Push Buttons
