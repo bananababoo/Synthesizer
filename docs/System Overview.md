@@ -13,14 +13,21 @@ To Edit, download the draw.io extension by searching "Draw.io Integration", by H
 ### Audio Codec Chip:  WM8731
 [Documentation](https://cdn.sparkfun.com/datasheets/Dev/Arduino/Shields/WolfsonWM8731.pdf) and on Altera Docs pg. 55
 Configured by serial I2C
-The audio codec needs a clock, to sync with, which we input. However this clock must be at 12.288 MHz. [Why?](why/Audio%20Clock%20Rate.md)
-Can input 16, 20, 24, 32 bit audio [36]
+
+[How does the audio chip work?](Audio%20Chip.md)
+
+The audio codec needs a clock, to sync with, which we input. This clock must be at 12.288 MHz. [Why?](why/Audio%20Clock%20Rate.md)
+We will use 16 bits of audio. [Why?](Design%20Decision%20to%20Make.md)
+We will use DSP Mode B Audio Interface Mode [Why?
 
 Stages seem to be:
 - Initilize Audio Codec w/ settings
 - Tone Selection via Inputs
 - Tone Production
 - Send Tone to Audio Codec
+
+Audio Codec Settings to set:
+
 
 ![alt text](Audio%20Codec%20Pins%20and%20Interface.png)
 We only care about DAC (Digital to Analog), and not ADC (Analog to Digital)
