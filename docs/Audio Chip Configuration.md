@@ -6,6 +6,7 @@ Registers to enable:
 - bit 3:2 IWL[1:0 (Input Word length) = 00: 16 bit audio
 - bit 6 MS (Master Slave) = 1: Enable Master Mode
 
+
 0000010: Left Headphone Out
 TODO see Page 47 of the docs
 0000011: Right Headphone Out

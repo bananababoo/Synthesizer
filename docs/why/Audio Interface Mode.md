@@ -20,5 +20,6 @@ This one is nice because when coding it, not only do we not need to keep track o
 
 *Mode A is the same, except for a 1 bit offset after the LRC, equivilent to starting on the negedge.
 
+** LRC refers to DACLRCK
 ![alt text](DSP%20Mode%20B%20Audio%20Interface%20Mode.png)
 

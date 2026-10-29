@@ -7,7 +7,7 @@ With an initial square wave, we would only need 2 heights (+- the same value) so
 We could do 24 bits for even finer steps but I doubt our project would need the extra precision. And besides, our CODEC supports 16 bits as its smallest so it would be a reasonable starting point which could get changed later on.\
 
 ### Master Mode or Slave Mode?
-- Master mode because we have the clock onboard already
+- Slave mode (meaning the codec is the slave) because we have the clock onboard already
 
 ### Which Audio Interface Mode do we use?  Right justified, Left justified, I2S, DSP mode?
 

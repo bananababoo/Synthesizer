@@ -22,7 +22,7 @@ There are 4 audio interface modes:
 
 I think we should use DSP Mode B
 
-![alt text](Audio%20Codec%20Clock%20Diagram.png)
+![alt text](why/DSP%20Mode%20B%20Audio%20Interface%20Mode.png)
 
 Where the 12.288 MHz clock fits:
 The clock for the 12.288 MHz is MCLK, connected through AUD_XCK. It is seperate from both I2C configuration clock and the I2S bit clock.
@@ -31,6 +31,9 @@ If we operate in CODEC Master Mode (CODEC itself generates and outputs the seria
 --> FPGA supplies MCLK (Master Clock) to the CODEC
 --> CODEC supplies BCLK (Bit Clock) and DACLRC (Digital to Aanalog Converter Left Right Clock) to the FPGA
 --> FPGA sends sample bits on DACDAT following those clocks
+
+The datasheet says "In Master mode, DACLRC and ADCLRC will be output with a 50:50 mark-space ratio with BCLK
+output at 64 x base frequency (i.e. 48 kHz)" The LRC part of this sentance I think is wrong in the case of DSP, as their chart shows a LRC signal only pulsing once every 64 x base frequency. We will assume that it properly pulses the correct LRC singal.
 
 DACLRC and ADCLRC must always change on the falling edge of BCLK,
 
