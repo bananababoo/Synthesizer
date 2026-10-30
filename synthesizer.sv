@@ -4,7 +4,7 @@ module synthesizer (
   input logic AUD_DACLRCK, // DAC Left Right Clock
 
   output logic AUD_XCK, // Audio Codec External Chip Clock Input
-  output logic AUD_DACDAT,
+  output logic AUD_DACDAT,	
 
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST

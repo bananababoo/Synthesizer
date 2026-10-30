@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module synthesizer_tb;
+module tb_synthesizer;
 
   // Inputs
   logic CLOCK_50;
@@ -44,6 +44,6 @@ module synthesizer_tb;
 
     $display("KEY_OUT_TEST: %b", KEY_OUT_TEST);
 
-    $finish;
+    $stop;
   end
 endmodule

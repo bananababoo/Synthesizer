@@ -1,5 +1,15 @@
+.vscode/settings.json
+
 db/*
 incremental_db/*
 output_files/*
 simulation/*
-.vscode/settings.json
+
+db/synthesizer.db_info
+
+#questa stuff
+*.bak*
+*.do.bak*
+simulation/questa/
+transcript
+synthesizer_nativelink_simulation.rpt
