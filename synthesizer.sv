@@ -10,7 +10,7 @@ module synthesizer (
   output logic [1:0] KEY_OUT_TEST
 );
 
-always_comb begin
+always_ff @(posedge CLOCK_50) begin
   casez (KEY)
     4'b1110: KEY_OUT_TEST = 2'b01; // Key 0 pressed
     4'b1101: KEY_OUT_TEST = 2'b10; // Key 1 pressed

@@ -4,7 +4,8 @@ set -e
 SIM_DIR="simulation/questa"
 DO_FILE="synthesizer_run_msim_rtl_verilog.do"
 
-module load intel/quartus-std/23.1 siemens/questa
+module load intel/quartus-std/23.1
+module load siemens/questa
 export PATH="/package/eda2/siemens/questa/cal_2023.4_17.10/questasim/bin:$PATH"
 export MGLS_LICENSE_FILE=28000@LICENSE_SERVER
 
@@ -37,3 +38,4 @@ recompile
 EOF
 
 vsim -gui -onfinish stop -do .wrapper.do >/dev/null 2>&1 &
+

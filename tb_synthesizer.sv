@@ -3,7 +3,7 @@
 module tb_synthesizer;
 
   // Inputs
-  logic CLOCK_50;
+  logic tb_clk;
   logic AUD_BCLK;
   logic AUD_DACLRCK;
   logic [3:0] KEY;
@@ -15,7 +15,7 @@ module tb_synthesizer;
 
   // Instantiate the Unit Under Test (UUT)
   synthesizer uut (
-    .CLOCK_50(CLOCK_50),
+    .CLOCK_50(tb_clk),
     .AUD_BCLK(AUD_BCLK),
     .AUD_DACLRCK(AUD_DACLRCK),
     .AUD_XCK(AUD_XCK),
@@ -23,10 +23,14 @@ module tb_synthesizer;
     .KEY(KEY),
     .KEY_OUT_TEST(KEY_OUT_TEST)
   );
+
+  always begin
+    #10 tb_clk = ~tb_clk;
+  end
   
   initial begin
     // Initialize Inputs
-    CLOCK_50 = 0;
+    tb_clk = 0;
     AUD_BCLK = 0;
     AUD_DACLRCK = 0;
     KEY = 4'b1111; // No key pressed
@@ -36,11 +40,11 @@ module tb_synthesizer;
 
     // Test Key Presses
     KEY = 4'b1110; // Key 0 pressed
-    #10;
+    #15;
     KEY = 4'b1101; // Key 1 pressed
-    #10;
+    #23;
     KEY = 4'b1011; // Key 2 pressed
-    #10;
+    #46;
 
     $display("KEY_OUT_TEST: %b", KEY_OUT_TEST);
 
