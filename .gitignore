@@ -5,6 +5,8 @@ incremental_db/*
 output_files/*
 simulation/*
 
+graybox_tmp
+
 db/synthesizer.db_info
 
 #questa stuff
