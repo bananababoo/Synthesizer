@@ -22,7 +22,7 @@ always_ff @(negedge AUD_BCLK or negedge nRST) begin
         lrclk_prev <= 1'b0; // Previous value goes to 0
         sending <= 1'b0; // Wait for the channel boundary before sending
     end else begin
-        // Save current LRCLK for the next clock edge (the comparison below still sees the previous value) (why???)
+        // Save current LRCLK for the next clock edge (the comparison below still sees the previous value). This is so we can tell when the audio sample swithes between left an right audio channels.
         lrclk_prev <= AUD_DACLRCK;
 
         // If they aren't the same, make a screenshot of the new sample and set the bit index to max
