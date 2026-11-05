@@ -9,17 +9,23 @@ module synthesizer (
   output logic I2C_SCLK, // I2C Clock
   inout logic I2C_SDAT, // I2C Data
 
+  input logic nRST, // Reset Signal
+
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
 
 typedef enum logic [0:3] {
   IDLE,
-  CONFIGURE,
+  CONFIGURING,
   DONE
-} config_state_t;
+} state_t;
 
-
+i2c_clock i2c_clk(
+  .clk(CLOCK_50),
+  .nRST(nRST), // Assuming reset is handled elsewhere
+  .I2C_SCLK(I2C_SCLK)
+);
 
 always_ff @(posedge CLOCK_50) begin
   casez (KEY)
