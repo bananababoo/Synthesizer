@@ -39,6 +39,7 @@ XCK is the baseline clock rate, the 12.288 MHz.
 
 ### Clock:
 To get the 12.288 MHz needed to run the , we can use a PLL to generate the frequency.
+MCLK = 12.288 MHZ
 
 
 ![alt text](Clock%20Pins.png)

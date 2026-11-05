@@ -6,9 +6,20 @@ module synthesizer (
   output logic AUD_XCK, // Audio Codec External Chip Clock Input
   output logic AUD_DACDAT,	
 
+  output logic I2C_SCLK, // I2C Clock
+  inout logic I2C_SDAT, // I2C Data
+
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
+
+typedef enum logic [0:3] {
+  IDLE,
+  CONFIGURE,
+  DONE
+} config_state_t;
+
+
 
 always_ff @(posedge CLOCK_50) begin
   casez (KEY)
