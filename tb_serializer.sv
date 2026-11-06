@@ -42,6 +42,12 @@ module tb_serializer;
         sample = 16'b1100_0011_1010_0101;
         AUD_DACLRCK = 1'b0;
 
+        #160;
+        sample = 16'b0;
+
+        #240;
+        AUD_DACLRCK = 1'b1; // 845 ns
+
         #400;
         $finish;
     end
