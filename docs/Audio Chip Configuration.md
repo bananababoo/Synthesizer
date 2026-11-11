@@ -2,6 +2,9 @@ The following shows where different settings are on the board. (Page 36 of the d
 
 ![alt text](image.png)
 
+Everything is MSB first, this means bit 9, bit 8, bit 7... bit 2, bit 1, bit 0
+
+Reset Register: 
 Registers to enable: 
 0000110: Power Down Control (un power down the stuff we will use
 - bit 3 DACPD = 0
@@ -20,10 +23,11 @@ Registers to enable:
 - 000000000
 
 0000111: Digital Audio Interface Format
-- bit 1:0 FORMAT[1:0] = 11: DSP Mode
+- bit 1:0 FORMAT[1:0] = 11: DSP Mode 
 - bit 3:2 IWL[1:0 (Input Word length) = 00: 16 bit audio
+- bit 4: 1 = DSP Mode A
 - bit 6 MS (Master Slave) = 1: Enable Master Mode
-- 01000011
+- 01010011
 
 0001001: Active Control
 - Bit 1: ACTIVE = 1

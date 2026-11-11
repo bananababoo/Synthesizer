@@ -5,6 +5,10 @@ incremental_db/*
 output_files/*
 simulation/*
 
+qrun.out/*
+qrun.log
+
+obj_dir/*
 graybox_tmp
 
 db/synthesizer.db_info

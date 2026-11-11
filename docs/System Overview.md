@@ -26,6 +26,8 @@ Stages seem to be:
 - Tone Production
 - Send Tone to Audio Codec
 
+- I2C settings:
+
 Audio Codec Settings to set:
 
 
@@ -33,7 +35,7 @@ Audio Codec Settings to set:
 We only care about DAC (Digital to Analog), and not ADC (Analog to Digital)
 
 XCK is the baseline clock rate, the 12.288 MHz. 
-![Audio Coded Clock Diagram](Audio%20Codec%20Clock%20Diagram.png)
+![Audio Coded Clock Diagram](why/DSP%20Mode%20A%20Audio%20Interface%20Mode.png)
 
 
 
