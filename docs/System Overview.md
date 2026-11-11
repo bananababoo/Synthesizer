@@ -18,7 +18,7 @@ Configured by serial I2C
 
 The audio codec needs a clock, to sync with, which we input. This clock must be at 12.288 MHz. [Why?](why/Audio%20Clock%20Rate.md)
 We will use 16 bits of audio. [Why?](Design%20Decision%20to%20Make.md)
-We will use DSP Mode B Audio Interface Mode [Why?
+We will use DSP Mode A Audio Interface Mode [Why?
 
 Stages seem to be:
 - Initilize Audio Codec w/ settings

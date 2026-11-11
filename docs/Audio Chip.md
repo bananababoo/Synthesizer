@@ -18,11 +18,11 @@ There are 4 audio interface modes:
 - Left Justified
 - Right Justified
 - I2S
-- DSP Mode
+- DSP Mode (A/B)
 
-I think we should use DSP Mode B
+I think we should use DSP Mode A
 
-![alt text](why/DSP%20Mode%20B%20Audio%20Interface%20Mode.png)
+![alt text](why/DSP%20Mode%20A%20Audio%20Interface%20Mode.png)
 
 Where the 12.288 MHz clock fits:
 The clock for the 12.288 MHz is MCLK, connected through AUD_XCK. It is seperate from both I2C configuration clock and the I2S bit clock.
