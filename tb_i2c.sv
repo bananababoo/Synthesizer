@@ -190,7 +190,7 @@ module tb_i2c ();
 
     // 5. Digital Audio Interface Format (0000111) -> MS=1 (Master), IWL=00 (16-bit), FORMAT=11 (DSP Mode)
     send_and_verify("Digital Audio Interface Format (R7)", 
-                    7'b0000111, 9'b001000011);
+                    7'b0000111, 9'b001010011);
 
     // 6. Active Control (0001001) -> ACTIVE=1
     send_and_verify("Active Control (R9)", 
