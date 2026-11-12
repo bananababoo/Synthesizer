@@ -4,16 +4,18 @@ module note_input #(
     input logic clk,
     input logic n_rst,
     input logic [3:0] key_n,
-    input logic [3:0] key_pressed,
-    input logic [31:0] ftw,
+    output logic [31:0] ftw,
     output logic note_on
 );
+
+    logic [3:0] key_pressed;
 
     localparam  int  CW = $clog2(DEBOUNCE_CYCLES);
     localparam  logic [CW-1:0] LAST = CW'(DEBOUNCE_CYCLES - 1);
 
     logic [3:0] sync1, sync2;
-    //Sync
+
+    // Sync
     always_ff @(posedge clk, negedge n_rst) begin
         if (!n_rst) begin
             sync1 <= '0;
@@ -42,17 +44,17 @@ module note_input #(
             end
         end
     end
-    
+
     //Note select
     always_comb begin
         note_on = 1'b1;
-        if     (key_pressed[0]) ftw = 32'd39_370_534; //440 Hz
-        elseif (key_pressed[0]) ftw = 32'd49_213_167; //550 Hz
-        elseif (key_pressed[0]) ftw = 32'd59_055_800; //660 Hz
-        elseif (key_pressed[0]) ftw = 32'd73_819_750; //825 Hz
+        if      (key_pressed[0]) ftw = 32'd39_370_534; //440 Hz
+        else if (key_pressed[0]) ftw = 32'd49_213_167; //550 Hz
+        else if (key_pressed[0]) ftw = 32'd59_055_800; //660 Hz
+        else if (key_pressed[0]) ftw = 32'd73_819_750; //825 Hz
         else begin
             ftw = '0;
-            note_on = 1'b0
+            note_on = 1'b0;
         end
     end
 endmodule
