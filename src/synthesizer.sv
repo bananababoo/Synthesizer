@@ -21,12 +21,6 @@ typedef enum logic [0:3] {
   DONE
 } state_t;
 
-i2c_clock i2c_clk(
-  .clk(CLOCK_50),
-  .nRST(nRST), // Assuming reset is handled elsewhere
-  .I2C_SCLK(I2C_SCLK)
-);
-
 always_ff @(posedge CLOCK_50) begin
   casez (KEY)
     4'b1110: KEY_OUT_TEST = 2'b01; // Key 0 pressed
