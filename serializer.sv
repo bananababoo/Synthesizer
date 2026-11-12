@@ -1,79 +1,83 @@
 module serializer (
-    input logic nRST,          // Active-low reset: 0 resets the module; 1 allows it to run
-    input logic clk,           // Clock signal for the always_ff block at line 28
-    input logic AUD_BCLK,      // Bit clock: each falling edge is a chance to output one bit
-    input logic AUD_DACLRCK,   // Channel clock: this code treats 0 as left and 1 as right
-    input logic [15:0] sample, // One 16-bit audio sample, copied into both channels
-    output logic AUD_DACDAT    // Single output wire: carries the sample one bit at a time
+    input logic nRST,          // Active-low reset: 0 resets; 1 runs
+    input logic clk,           // Master clock: runs faster than BCLK
+    input logic AUD_BCLK,      // Bit clock: output changes on falling edges
+    input logic AUD_DACLRCK,   // One-BCLK pulse that starts a stereo frame
+    input logic [15:0] sample, // One sample, copied into both channels
+    output logic AUD_DACDAT    // Serial audio output: one bit at a time
 );
 
-// A 32-bit stereo frame has bit positions 31 through 0.
-// Five bits are needed to store a number as large as 31.
+// Counts down from 31 to 0 for the 32-bit stereo frame.
 logic [4:0] bit_index;
 
-// Saves both channel samples while we send them.
-// Bits [31:16] hold the left sample.
-// Bits [15:0] hold the right sample.
-// Saving a snapshot prevents changes to the input sample from
-// changing the frame partway through transmission.
+// Snapshot of both channels:
+// [31:16] = left sample; [15:0] = right sample.
+// Changes to the input sample do not alter this saved frame.
 logic [31:0] sample_reg;
 
-// Remembers LRCK's value from the previous falling edge of BCLK.
-// Comparing this with the current LRCK lets us detect a channel change.
+// Previous BCLK value, sampled by the master clock.
+// Used to detect a rising edge of BCLK.
 logic bl_clk_prev;
 
-// Tracks whether there are still bits left to send:
-// 1 = currently sending a frame; 0 = waiting for a new frame.
+// High while a frame is being transmitted.
 logic sending;
 
+// Goes high only AFTER the final bit is placed on the output.
+logic frame_done;
+
+
+// Capture the sample and control whether transmission is active.
 always_ff @(posedge clk or negedge nRST) begin
-    if(!nRST) begin
+    if (!nRST) begin
         sending <= 1'b0;
         sample_reg <= 32'b0;
-    end else if (AUD_DACLRCK == 1'b1 && bl_clk_prev == 1'b0 && AUD_BCLK == 1'b1) begin
-        sending <= 1'b1;
-        sample_reg <= {sample, sample};
-    end
+        bl_clk_prev <= 1'b0;
+    end else begin
+        // Save BCLK for comparison on the next master-clock edge.
+        // The condition below uses bl_clk_prev's OLD value.
+        bl_clk_prev <= AUD_BCLK;
 
-    if(bit_index == 0) begin
-        sending <= 1'b0;
-    end
+        // The final bit has already been sent.
+        if (frame_done) begin
+            sending <= 1'b0;
 
-    bl_clk_prev <= AUD_BCLK;
+        // Detect a rising BCLK edge while the frame-start pulse
+        // is high. LRCK must be high for only one BCLK cycle.
+        end else if (AUD_DACLRCK == 1'b1 && bl_clk_prev == 1'b0 && AUD_BCLK == 1'b1) begin
+            sending <= 1'b1;
+
+            // Save identical samples for left and right.
+            sample_reg <= {sample, sample};
+        end
+    end
 end
 
-// Run this block on every falling edge of the bit clock,
-// or immediately when nRST changes from 1 to 0.
+
+// Output one saved bit on each falling BCLK edge.
 always_ff @(negedge AUD_BCLK or negedge nRST) begin
     if (!nRST) begin
-        // Put the output and all internal storage into known states.
         AUD_DACDAT <= 1'b0;
         bit_index <= 5'd31;
+        frame_done <= 1'b0;
     end else begin
-
-        // Save the current channel-clock value for the NEXT BCLK edge.
-        // Because <= is a nonblocking assignment, the comparison below
-        // still uses lrclk_prev's OLD value during this execution.
-
-        // A new left channel begins when the previous LRCK was 1
-        // and the current LRCK is 0.
-
         if (sending) begin
-            // Put the selected bit onto the serial output wire.
-            // The counter visits 31, 30, ... 16 for the left sample,
-            // then 15, 14, ... 0 for the right sample.
-            // A transition to right does not restart the counter.
+            // Send bits 31 through 16 for the left channel,
+            // followed by bits 15 through 0 for the right channel.
             AUD_DACDAT <= sample_reg[bit_index];
 
-            if (bit_index > 5'd0) begin
-                // Move to the next bit for the next falling BCLK edge.
+            if (bit_index == 5'd0) begin
+                // Bit 0 is being placed on the output NOW.
+                // Tell the master-clock block we have finished.
+                frame_done <= 1'b1;
+            end else begin
+                // Select the next bit for the next falling edge.
                 bit_index <= bit_index - 5'd1;
             end
         end else begin
-            // No frame is being sent. Hold the output low while waiting
-            // for the next transition into the left channel.
+            // No frame is active. Prepare for the next one.
             AUD_DACDAT <= 1'b0;
             bit_index <= 5'd31;
+            frame_done <= 1'b0;
         end
     end
 end
