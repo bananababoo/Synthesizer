@@ -1,31 +1,92 @@
 module configure_codec(
-  input logic I2C_CL,
-  output logic DONE
+  input logic nRST,
+  input logic clk,
+  inout logic I2C_SDA,
+  output logic DONE,
+  output logic I2C_SCL
 );
 
-typedef enum logic [0:2] {
-  POWER_DOWN_CONTROL, // Register: 0000110 Data: 1110000
-  ANALOG_PATH_CONTROL, // Register: 0000100 Data: 01001000
-  DIGITAL_PATH_CONTROL, // Register: 0000101 Data: 00000000
-  DAI_FORMAT, // Register: 0000111 Data: 01000010
-  ACTIVE_CONTROL // Register: 0001001 Data: 00000001
+logic start;
+logic [6:0] ADDRESS;
+logic [8:0] DATA;
+logic BUSY;
 
+typedef enum logic [2:0] {
+  RESET,
+  POWER_DOWN_CONTROL,
+  ANALOG_PATH_CONTROL,
+  DIGITAL_PATH_CONTROL,
+  DAI_FORMAT,
+  ACTIVE_CONTROL,
+  CONTROL_DONE
 } config_state_t;
 
-config_state_t config_state = POWER_DOWN_CONTROL; // Initial state
-logic [2:0] counter = 4'd0; // Counter to track bit amount
+config_state_t config_state = RESET; // Initial state
 
-always_ff @(posedge I2C_CL) begin
-  DONE = 1'b0; 
-  // Waiting on I2C module
-  casez (config_state)
-    POWER_DOWN_CONTROL: counter <= 4'd0; // POWER_DOWN_CONTROL
-    ANALOG_PATH_CONTROL: counter <= 4'd0; // ANALOG_PATH_CONTROL
-    DIGITAL_PATH_CONTROL: counter <= 4'd0; // DIGITAL_PATH_CONTROL
-    DAI_FORMAT: counter <= 4'd0; // DAI_FORMAT
-    ACTIVE_CONTROL: counter <= 4'd0; // ACTIVE_CONTROL
-    default: counter <= 4'd0; // Reset to initial state
-  endcase
+i2c i2c_instance (
+  nRST,
+  clk,
+  start,
+  ADDRESS,
+  DATA,
+  I2C_SDA,
+  I2C_SCL,
+  BUSY
+);
+
+assign DONE = config_state == CONTROL_DONE;
+
+always_ff @(posedge clk or negedge nRST) begin
+  if(!nRST) begin
+    config_state <= RESET;
+    start <= 1'b0;
+    ADDRESS <= 7'b0000000;
+    DATA <= 9'b000000000;
+  end else if(!BUSY) begin
+    casez(config_state)
+      RESET: begin
+        ADDRESS <= 7'b0001111;
+        DATA <= 9'b000000000;
+        start <= 1'b1;
+        config_state <= POWER_DOWN_CONTROL;
+      end
+      POWER_DOWN_CONTROL: begin
+        ADDRESS <= 7'b0000110;
+        DATA <= 9'b000000111;
+        start <= 1'b1;
+        config_state <= ANALOG_PATH_CONTROL;
+      end
+      ANALOG_PATH_CONTROL: begin
+        ADDRESS <= 7'b0000100;
+        DATA <= 9'b000010010;
+        start <= 1'b1;
+        config_state <= DIGITAL_PATH_CONTROL;
+      end
+      DIGITAL_PATH_CONTROL: begin
+        ADDRESS <= 7'b0000101;
+        DATA <= 9'b000000000;
+        start <= 1'b1;
+        config_state <= DAI_FORMAT;
+      end
+      DAI_FORMAT: begin
+        ADDRESS <= 7'b0000111;
+        DATA <= 9'b001010011;
+        start <= 1'b1;
+        config_state <= ACTIVE_CONTROL;
+      end 
+      ACTIVE_CONTROL: begin
+        ADDRESS <= 7'b0001001;
+        DATA <= 9'b000000001;
+        start <= 1'b1;
+        config_state <= CONTROL_DONE;
+      end
+      CONTROL_DONE: ;
+      default: config_state <= POWER_DOWN_CONTROL; // Reset to initial state
+    endcase
+  end else begin // Once it gets the start signal, its good
+    start <= 1'b0;
+  end
+
 end
 
 endmodule
