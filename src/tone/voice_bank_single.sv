@@ -5,7 +5,6 @@ module voice_bank_single (
 
     input  logic [31:0] phase_inc,
 
-    output logic sample_valid,
     output logic signed [15:0] pcm_sample
 );
 
@@ -34,10 +33,8 @@ module voice_bank_single (
 
     always_ff @(posedge clk) begin
         if (!nRST) begin
-            sample_valid <= 1'b0;
             pcm_sample   <= 16'sd0;
         end else begin
-            sample_valid <= start_sample;
             pcm_sample   <= rom_data;
         end
     end

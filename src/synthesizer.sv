@@ -19,6 +19,8 @@ logic nRST;
 logic pll_locked;
 logic CONFIGURING_FINISHED;
 logic [1:0] rst_sync;
+logic signed [15:0] sample;
+logic [31:0] ftw;
 
 always_ff @(posedge CLOCK_50 or negedge pll_locked) begin
     if (!pll_locked) rst_sync <= 2'b00;
@@ -40,6 +42,32 @@ clock clock_inst (
 	.inclk0(CLOCK_50),
 	.c0(AUD_XCK),
 	.locked(pll_locked)
+);
+
+
+note_input button_input (
+  .clk(CLOCK_50),
+  .n_rst(nRST),
+  .key_n(KEY),
+  .ftw(ftw),
+  .note_on()
+);
+
+voice_bank_single voice_bank_single_inst (
+  .clk(CLOCK_50),
+  .nRST(nRST),
+  .sample_en(AUD_DACLRCK),
+  .phase_inc(ftw), // 440 Hz
+  .pcm_sample(sample)
+);
+
+serializer serializer (
+  .clk(AUD_XCK),
+  .nRST(nRST),
+  .AUD_BCLK(AUD_BCLK),
+  .AUD_DACLRCK(AUD_DACLRCK),
+  .sample(sample),
+  .AUD_DACDAT(AUD_DACDAT)
 );
 
 typedef enum logic [1:0] {

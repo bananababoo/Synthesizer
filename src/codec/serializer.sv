@@ -3,7 +3,7 @@ module serializer (
     input logic clk,           // Master clock: runs faster than BCLK
     input logic AUD_BCLK,      // Bit clock: output changes on falling edges
     input logic AUD_DACLRCK,   // One-BCLK pulse that starts a stereo frame
-    input logic [15:0] sample, // One sample, copied into both channels
+    input logic signed [15:0] sample, // One sample, copied into both channels
     output logic AUD_DACDAT    // Serial audio output: one bit at a time
 );
 
