@@ -25,6 +25,7 @@ module note_input #(
             sync2 <= sync1;
         end
     end
+
     //Debounce
     logic [CW-1:0] count [0:3];
 
@@ -49,9 +50,9 @@ module note_input #(
     always_comb begin
         note_on = 1'b1;
         if      (key_pressed[0]) ftw = 32'd39_370_534; //440 Hz
-        else if (key_pressed[0]) ftw = 32'd49_213_167; //550 Hz
-        else if (key_pressed[0]) ftw = 32'd59_055_800; //660 Hz
-        else if (key_pressed[0]) ftw = 32'd73_819_750; //825 Hz
+        else if (key_pressed[1]) ftw = 32'd49_213_167; //550 Hz
+        else if (key_pressed[2]) ftw = 32'd59_055_800; //660 Hz
+        else if (key_pressed[3]) ftw = 32'd73_819_750; //825 Hz
         else begin
             ftw = '0;
             note_on = 1'b0;
