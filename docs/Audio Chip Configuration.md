@@ -6,12 +6,14 @@ Everything is MSB first, this means bit 9, bit 8, bit 7... bit 2, bit 1, bit 0
 
 Reset Register: 
 Registers to enable: 
+0001111: Reset (Reset the state of it)
+- 000000000
+
 0000110: Power Down Control (un power down the stuff we will use
 - bit 3 DACPD = 0
 - bit 6 OUTPD  = 0
 - bit 7 POWEROFF = 0,
 - 000000111
-
 
 0000100: Analog Audio Path Control (enable the DAC)
 - bit 4: DACSEL = 1
@@ -27,10 +29,10 @@ Registers to enable:
 - bit 3:2 IWL[1:0 (Input Word length) = 00: 16 bit audio
 - bit 4: 1 = DSP Mode A
 - bit 6 MS (Master Slave) = 1: Enable Master Mode
-- 01010011
+- 001010011
 
 0001001: Active Control
-- Bit 1: ACTIVE = 1
+- Bit 0: ACTIVE = 1
 - 000000001
 
 ![alt text](Audio%20Chip%20Register%20Map.png)

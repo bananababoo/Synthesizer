@@ -42,7 +42,7 @@ module i2c(
   assign I2C_HIGH    = (counter == 9'd124) && I2C_SCL; 
   assign I2C_FALLING = (counter == 9'd249) && I2C_SCL; // 249 because it is the end of the clock cycle
 
-  assign BUSY = (i2c_state != IDLE);
+  assign BUSY = (i2c_state != IDLE) || start;
 
 
   // I2C clock generation and counter logic
