@@ -54,9 +54,9 @@ note_input button_input (
 );
 
 voice_bank_single voice_bank_single_inst (
-  .clk(CLOCK_50),
+  .clk(AUD_XCK),
   .nRST(nRST),
-  .sample_en(AUD_DACLRCK),
+  .sample_en(),
   .phase_inc(ftw), // 440 Hz
   .pcm_sample(sample)
 );

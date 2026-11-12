@@ -42,8 +42,7 @@ set_global_assignment -name DEVICE EP4CE115F29C7
 set_global_assignment -name TOP_LEVEL_ENTITY synthesizer
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 23.1STD.1
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "12:08:17  OCTOBER 21, 2026"
-set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Standard Edition"
-set_global_assignment -name SYSTEMVERILOG_FILE synthesizer.sv
+set_global_assignment -name LAST_QUARTUS_VERSION "23.1std.1 Standard Edition"
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
 set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
@@ -63,7 +62,6 @@ set_location_assignment PIN_M23 -to KEY[0]
 set_location_assignment PIN_M21 -to KEY[1]
 set_location_assignment PIN_N21 -to KEY[2]
 set_location_assignment PIN_R24 -to KEY[3]
-set_global_assignment -name QIP_FILE clock.qip
 set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
 set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
 set_global_assignment -name EDA_TEST_BENCH_ENABLE_STATUS TEST_BENCH_MODE -section_id eda_simulation
@@ -74,5 +72,22 @@ set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_synthesizer -section_i
 set_global_assignment -name EDA_TEST_BENCH_FILE tb_synthesizer.sv -section_id tb_synthesizer
 set_global_assignment -name EDA_NATIVELINK_GENERATE_SCRIPT_ONLY ON -section_id eda_simulation
 
-set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
 set_location_assignment PIN_Y2 -to CLOCK_50
+set_location_assignment PIN_B7 -to I2C_SCLK
+set_location_assignment PIN_A8 -to I2C_SDAT
+set_location_assignment PIN_F2 -to AUD_BCLK
+set_location_assignment PIN_D1 -to AUD_DACDAT
+set_location_assignment PIN_E3 -to AUD_DACLRCK
+set_location_assignment PIN_E1 -to AUD_XCK
+set_global_assignment -name SYSTEMVERILOG_FILE src/tone/voice_bank_single.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/tone/sine_rom.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/tone/phase_accumulator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/input/note.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/codec/serializer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/codec/i2c.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/codec/configure_codec.sv
+set_global_assignment -name SYSTEMVERILOG_FILE src/synthesizer.sv
+set_global_assignment -name SDC_FILE constraints.sdc
+set_global_assignment -name QIP_FILE ip/clock/clock.qip
+set_global_assignment -name SOURCE_FILE db/synthesizer.cmp.rdb
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

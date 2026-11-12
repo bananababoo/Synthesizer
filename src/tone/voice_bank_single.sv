@@ -19,7 +19,7 @@ module voice_bank_single (
     phase_accumulator u_phase (
         .clk        (clk),
         .nRST       (nRST),
-        .phase_increment  (start_sample ? phase_inc : 32'd0),
+        .phase_increment  (phase_inc),
         .phase_out  (phase_addr)
     );
 

@@ -1,7 +1,7 @@
 module configure_codec(
   input logic nRST,
   input logic clk,
-  inout logic I2C_SDA,
+  inout wire I2C_SDA,
   output logic DONE,
   output logic I2C_SCL
 );
@@ -24,14 +24,14 @@ typedef enum logic [2:0] {
 config_state_t config_state = RESET; // Initial state
 
 i2c i2c_instance (
-  nRST,
-  clk,
-  start,
-  ADDRESS,
-  DATA,
-  I2C_SDA,
-  I2C_SCL,
-  BUSY
+  .nRST(nRST),
+  .clk(clk),
+  .start(start),
+  .ADDRESS(ADDRESS),
+  .DATA(DATA),
+  .I2C_SDA(I2C_SDA),
+  .I2C_SCL(I2C_SCL),
+  .BUSY(BUSY)
 );
 
 assign DONE = config_state == CONTROL_DONE;

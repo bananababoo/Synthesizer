@@ -4,7 +4,7 @@ module i2c(
   input logic start,
   input logic [6:0] ADDRESS, // The codec register address
   input logic [8:0] DATA,    // The codec register data
-  inout logic I2C_SDA,
+  inout wire I2C_SDA,
   output logic I2C_SCL,
   output logic BUSY
 );
