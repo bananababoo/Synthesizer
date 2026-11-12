@@ -19,3 +19,6 @@ db/synthesizer.db_info
 simulation/questa/
 transcript
 synthesizer_nativelink_simulation.rpt
+*.fst
+*_work/
+*.qws
