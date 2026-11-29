@@ -1,14 +1,12 @@
 module note_input #(
-    parameter int DEBOUNCE_CYCLES = 245_760
+    parameter int DEBOUNCE_CYCLES = 245_760 // 20 ms at 12.288 MHZ
 )(
-    input logic clk,
-    input logic n_rst,
-    input logic [3:0] key_n,
-    output logic [31:0] ftw,
-    output logic note_on
+    input  logic             clk,
+    input  logic             n_rst,
+    input  logic [3:0]       key_n, // raw key pins, active-low
+    output logic [3:0][31:0] ftw, //ftw[i] = tuning word for button i's voice
+    output logic [3:0]       note_on // note_on[i] = 1 while button i is held
 );
-
-    logic [3:0] key_pressed;
 
     localparam  int  CW = $clog2(DEBOUNCE_CYCLES);
     localparam  logic [CW-1:0] LAST = CW'(DEBOUNCE_CYCLES - 1);
@@ -31,14 +29,14 @@ module note_input #(
 
     always_ff @(posedge clk, negedge n_rst) begin
         if(!n_rst) begin
-            key_pressed <= '0;
+            note_on <= '0;
             for (int i = 0; i<4; i++) count[i] <= '0;
         end else begin
             for (int i=0; i<4; i++) begin
-                if (sync2[i] == key_pressed[i])
+                if (sync2[i] == note_on[i])
                 count[i] <= '0;
                 else if (count[i] == LAST) begin
-                    key_pressed[i] <= sync2[i];
+                    note_on[i] <= sync2[i];
                     count[i]  <= '0;
                 end else
                     count[i] <= count[i] + 1'b1;
@@ -47,15 +45,8 @@ module note_input #(
     end
 
     //Note select
-    always_comb begin
-        note_on = 1'b1;
-        if      (key_pressed[0]) ftw = 32'd39_370_534; //440 Hz
-        else if (key_pressed[1]) ftw = 32'd49_213_167; //550 Hz
-        else if (key_pressed[2]) ftw = 32'd59_055_800; //660 Hz
-        else if (key_pressed[3]) ftw = 32'd73_819_750; //825 Hz
-        else begin
-            ftw = '0;
-            note_on = 1'b0;
-        end
-    end
+    assign ftw[0] = 32'd39_370_534; //440 Hz
+    assign ftw[1] = 32'd49_213_167; //550 Hz
+    assign ftw[2] = 32'd59_055_800; //660 Hz
+    assign ftw[3] = 32'd73_819_750; //825 Hz
 endmodule
