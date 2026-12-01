@@ -35,7 +35,7 @@ i2c i2c_instance (
 );
 
 assign DONE = config_state == CONTROL_DONE;
-
+// See docs/Audio Chip Configuration.md for information on the configuration sequence and register values.
 always_ff @(posedge clk or negedge nRST) begin
   if(!nRST) begin
     config_state <= RESET;

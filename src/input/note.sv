@@ -1,3 +1,5 @@
+import synthesizer_pkg::*;
+
 module note_input #(
     parameter int DEBOUNCE_CYCLES = 245_760 // 20 ms at 12.288 MHZ
 )(
@@ -45,8 +47,8 @@ module note_input #(
     end
 
     //Note select
-    assign ftw[0] = 32'd39_370_534; //440 Hz
-    assign ftw[1] = 32'd49_213_167; //550 Hz
-    assign ftw[2] = 32'd59_055_800; //660 Hz
-    assign ftw[3] = 32'd73_819_750; //825 Hz
+    assign ftw[0] = calculate_phase_increment(440.0);
+    assign ftw[1] = calculate_phase_increment(550.0);
+    assign ftw[2] = calculate_phase_increment(660.0);
+    assign ftw[3] = calculate_phase_increment(825.0);
 endmodule

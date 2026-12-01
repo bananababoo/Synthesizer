@@ -44,6 +44,12 @@ clock clock_inst (
 	.locked(pll_locked)
 );
 
+lfo_input switch_inpt (
+  .clk(CLOCK_50),
+  .n_rst(nRST),
+  .sw(KEY),
+  .lfo_en(lfo_en)
+);
 
 note_input button_input (
   .clk(CLOCK_50),
@@ -57,6 +63,7 @@ voice_bank_single voice_bank_single_inst (
   .clk(AUD_XCK),
   .nRST(nRST),
   .sample_en(),
+  .pitch_osc_en(lfo_en),
   .phase_inc(ftw), // 440 Hz
   .pcm_sample(sample)
 );

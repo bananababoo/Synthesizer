@@ -1,4 +1,4 @@
-![alt text](image-1.png)
+![alt text](img/i2c/I2C%20Control.png)
 
 Page 43:
 ``` 
