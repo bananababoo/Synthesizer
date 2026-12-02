@@ -1,4 +1,4 @@
-import synthesizer_pkg::*;
+`include "synthesizer_pkg.sv"
 
 module low_frequency_osc (
     input logic clk,
@@ -15,7 +15,7 @@ module low_frequency_osc (
   phase_accumulator u_phase (
       .clk        (clk),
       .nRST       (nRST),
-      .phase_increment  (calculate_phase_increment(7)),
+      .phase_increment ( `CALCULATE_PHASE_INCREMENT(40000) ),
       .phase_out  (phase_addr)
   );
 

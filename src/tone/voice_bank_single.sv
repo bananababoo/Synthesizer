@@ -1,4 +1,4 @@
-import synthesizer_pkg::*;
+`include "synthesizer_pkg.sv"
 
 module voice_bank_single (
     input  logic clk,
@@ -12,6 +12,7 @@ module voice_bank_single (
 
     logic [13:0] phase_addr;
     logic start_sample;
+    logic [31:0] phase_inc_osc;
     logic [31:0] phase_inc_out;
     logic [13:0] rom_addr;
     logic signed [15:0] rom_data;
@@ -21,11 +22,11 @@ module voice_bank_single (
     low_frequency_osc pitch_osc (
         .clk(clk),
         .nRST(nRST),
-        .tuning_word(calculate_phase_increment(440)), // 440 Hz
-        .phase_increment(phase_inc)
+        .tuning_word(phase_inc), // 440 Hz
+        .phase_increment(phase_inc_osc)
     );
 
-    assign phase_inc_out = pitch_osc_en ? phase_inc : 32'd0;
+    assign phase_inc_out = pitch_osc_en ? phase_inc_osc : phase_inc;
     
     phase_accumulator u_phase (
         .clk        (clk),

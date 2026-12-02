@@ -17,6 +17,7 @@ db/synthesizer.db_info
 *.bak*
 *.do.bak*
 simulation/questa/
+!simulation/questa/sin_lut_16bit.hex
 transcript
 synthesizer_nativelink_simulation.rpt
 *.fst

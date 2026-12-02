@@ -1,4 +1,4 @@
-import synthesizer_pkg::*;
+ `include "synthesizer_pkg.sv"
 
 module note_input #(
     parameter int DEBOUNCE_CYCLES = 245_760 // 20 ms at 12.288 MHZ
@@ -47,8 +47,8 @@ module note_input #(
     end
 
     //Note select
-    assign ftw[0] = calculate_phase_increment(440.0);
-    assign ftw[1] = calculate_phase_increment(550.0);
-    assign ftw[2] = calculate_phase_increment(660.0);
-    assign ftw[3] = calculate_phase_increment(825.0);
+    assign ftw[0] = `CALCULATE_PHASE_INCREMENT(440.0);
+    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(550.0);
+    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(660.0);
+    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(825.0);
 endmodule

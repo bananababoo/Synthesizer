@@ -1,4 +1,6 @@
 `timescale 1ns/1ps
+`include "synthesizer_pkg.sv"
+
 
 module tb_serializer;
 
