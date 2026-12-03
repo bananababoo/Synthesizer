@@ -44,7 +44,7 @@ module voice_bank #(
 
     always_ff @(posedge xck or negedge nRST) begin
         if (!nRST) pcm_sample <= 0;
-        else if (sample_clk_posedge) begin
+        else if (sample_clk_posedge && note_en[0]) begin
             pcm_sample <= pcm_sample + 150;
         end else begin 
             pcm_sample <= pcm_sample;
