@@ -42,43 +42,49 @@ module voice_bank #(
     
     logic signed[(16+$clog2(NUM_VOICES)) - 1:0] voice_sum;
 
-    always_ff @(posedge xck or negedge nRST) begin
-        if (!nRST) begin
-            pcm_sample <= 16'sd0;
-            voice_idx <= '0;
-            voice_phase <= '0;
-            lfo_phase <= '0;
-            voice_sum <= '0;
-            lfo_sample <= '0;
-            mod_ftw <= '0;
-            rom_addr <= '0;
-            done <= 1'b1;
-        end else if (sample_clk_posedge) begin
-            voice_idx <= '0;
-            voice_sum <= '0;
-            done <= 1'b0;
-            for (int unsigned v = 0; v < NUM_VOICES; v++) begin
-                mod_ftw[v] <= 32'((48'(ftw[v]) * 48'(lfo_en ? lfo_ratio : 16'h8000)) >> 15);    
-            end
-        end else if (!done) begin
-            if (voice_idx == NUM_VOICES + 2) begin
-                done <= 1'b1;
-                lfo_sample <= rom_data;
-                pcm_sample <= 16'(voice_sum >>> $clog2(NUM_VOICES));
-            end else begin
-                if (voice_idx >= 2 && voice_idx <= NUM_VOICES + 1 && note_en[voice_idx - 2]) voice_sum <= voice_sum + (16+$clog2(NUM_VOICES))'(rom_data);
-                if (voice_idx <= NUM_VOICES - 1) begin
-                    rom_addr <= 14'((voice_phase[voice_idx] + mod_ftw[voice_idx]) >> 18);
-                    voice_phase[voice_idx] <= (voice_phase[voice_idx] + mod_ftw[voice_idx]);
-                end
-                if (voice_idx == NUM_VOICES) begin
-                    lfo_phase <= lfo_phase + `CALCULATE_PHASE_INCREMENT(7);
-                    rom_addr <= lfo_phase[31:18];
-                end
-                voice_idx <= voice_idx + 1;
-            end
+    always_ff @(posedge sample_clk or negedge nRST) begin
+        if (!nRST) pcm_sample <= 0;
+        else begin
+            pcm_sample <= pcm_sample + 1;
         end
     end
+    // always_ff @(posedge xck or negedge nRST) begin
+    //     if (!nRST) begin
+    //         pcm_sample <= 16'sd0;
+    //         voice_idx <= '0;
+    //         voice_phase <= '0;
+    //         lfo_phase <= '0;
+    //         voice_sum <= '0;
+    //         lfo_sample <= '0;
+    //         mod_ftw <= '0;
+    //         rom_addr <= '0;
+    //         done <= 1'b1;
+    //     end else if (sample_clk_posedge) begin
+    //         voice_idx <= '0;
+    //         voice_sum <= '0;
+    //         done <= 1'b0;
+    //         for (int unsigned v = 0; v < NUM_VOICES; v++) begin
+    //             mod_ftw[v] <= 32'((48'(ftw[v]) * 48'(lfo_en ? lfo_ratio : 16'h8000)) >> 15);    
+    //         end
+    //     end else if (!done) begin
+    //         if (voice_idx == NUM_VOICES + 2) begin
+    //             done <= 1'b1;
+    //             lfo_sample <= rom_data;
+    //             pcm_sample <= 16'(voice_sum >>> $clog2(NUM_VOICES));
+    //         end else begin
+    //             if (voice_idx >= 2 && voice_idx <= NUM_VOICES + 1 && note_en[voice_idx - 2]) voice_sum <= voice_sum + (16+$clog2(NUM_VOICES))'(rom_data);
+    //             if (voice_idx <= NUM_VOICES - 1) begin
+    //                 rom_addr <= 14'((voice_phase[voice_idx] + mod_ftw[voice_idx]) >> 18);
+    //                 voice_phase[voice_idx] <= (voice_phase[voice_idx] + mod_ftw[voice_idx]);
+    //             end
+    //             if (voice_idx == NUM_VOICES) begin
+    //                 lfo_phase <= lfo_phase + `CALCULATE_PHASE_INCREMENT(7);
+    //                 rom_addr <= lfo_phase[31:18];
+    //             end
+    //             voice_idx <= voice_idx + 1;
+    //         end
+    //     end
+    // end
 
         
 
