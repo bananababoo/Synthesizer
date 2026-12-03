@@ -42,10 +42,12 @@ module voice_bank #(
     
     logic signed[(16+$clog2(NUM_VOICES)) - 1:0] voice_sum;
 
-    always_ff @(posedge sample_clk or negedge nRST) begin
+    always_ff @(posedge xck or negedge nRST) begin
         if (!nRST) pcm_sample <= 0;
-        else begin
+        else if (sample_clk_posedge) begin
             pcm_sample <= pcm_sample + 150;
+        end else begin 
+            pcm_sample <= pcm_sample;
         end
     end
     // always_ff @(posedge xck or negedge nRST) begin
