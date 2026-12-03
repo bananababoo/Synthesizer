@@ -22,7 +22,9 @@ logic pll_locked;
 logic CONFIGURING_FINISHED;
 logic [1:0] rst_sync;
 logic signed [15:0] sample;
-logic [31:0] ftw;
+logic [3:0][31:0] ftw;
+logic [3:0] note_en;
+logic lfo_en;
 
 always_ff @(posedge CLOCK_50 or negedge pll_locked) begin
     if (!pll_locked) rst_sync <= 2'b00;
@@ -58,15 +60,16 @@ note_input button_input (
   .n_rst(nRST),
   .key_n(KEY),
   .ftw(ftw),
-  .note_on()
+  .note_on(note_en)
 );
 
-voice_bank_single voice_bank_single_inst (
-  .clk(AUD_XCK),
+voice_bank voice_bank (
+  .xck(AUD_XCK),
   .nRST(nRST),
-  .sample_en(),
-  .pitch_osc_en(lfo_en),
-  .phase_inc(ftw), // 440 Hz
+  .sample_clk(AUD_DACLRCK),
+  .lfo_en(lfo_en),
+  .note_en(note_en),
+  .ftw(ftw),
   .pcm_sample(sample)
 );
 
