@@ -13,6 +13,7 @@ module synthesizer (
   output logic I2C_SCLK, // I2C Clock
   inout wire I2C_SDAT, // I2C Data
 
+  input logic lfo_en,
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
@@ -24,7 +25,6 @@ logic [1:0] rst_sync;
 logic signed [15:0] sample;
 logic [3:0][31:0] ftw;
 logic [3:0] note_en;
-logic lfo_en;
 
 always_ff @(posedge CLOCK_50 or negedge pll_locked) begin
     if (!pll_locked) rst_sync <= 2'b00;
