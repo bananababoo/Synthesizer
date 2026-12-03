@@ -13,7 +13,7 @@ module synthesizer (
   output logic I2C_SCLK, // I2C Clock
   inout wire I2C_SDAT, // I2C Data
 
-  input logic lfo_en,
+  input logic LFO_SWITCH,
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
@@ -48,12 +48,6 @@ clock clock_inst (
 	.locked(pll_locked)
 );
 
-lfo_input switch_inpt (
-  .clk(CLOCK_50),
-  .n_rst(nRST),
-  .sw(KEY),
-  .lfo_en(lfo_en)
-);
 
 note_input button_input (
   .clk(CLOCK_50),
@@ -67,7 +61,7 @@ voice_bank voice_bank (
   .xck(AUD_XCK),
   .nRST(nRST),
   .sample_clk(AUD_DACLRCK),
-  .lfo_en(lfo_en),
+  .lfo_en(LFO_SWITCH),
   .note_en(note_en),
   .ftw(ftw),
   .pcm_sample(sample)
