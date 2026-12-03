@@ -11,3 +11,4 @@ The image below is the signed representation, allowing from -1 to 1.
 
 https://onlinedocs.microchip.com/oxy/GUID-70ACD6B0-A33F-4653-B192-8465EAD1FD98-en-US-11/GUID-B8396BB4-C5C6-4E10-A0DC-C32A4B031857.html / https://en.wikipedia.org/wiki/Q_(number_format) / https://www.ti.com/lit/ug/spru565b/spru565b.pdf pg 133
 
+In music theory a whole step is 9/8ths, which is also a easy number to set as the amplitude for our LFO, because thats just bit shifting by 3. Because sin can be negative we use arithmatic bit shifting (<<<)

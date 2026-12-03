@@ -112,4 +112,8 @@ set_global_assignment -name SEARCH_PATH src
 
 
 
+
+
+
+
 set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_lfo -section_id eda_simulation
