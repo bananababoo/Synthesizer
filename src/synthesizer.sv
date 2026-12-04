@@ -14,6 +14,7 @@ module synthesizer (
   inout wire I2C_SDAT, // I2C Data
 
   input logic LFO_SWITCH,
+  input logic [3:0] TONE_SWITCH,
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
@@ -53,11 +54,12 @@ note_input button_input (
   .clk(CLOCK_50),
   .n_rst(nRST),
   .key_n(KEY),
+  .switches(TONE_SWITCH),
   .ftw(ftw),
   .note_on(note_en)
 );
 
-voice_bank voice_bank (
+voice_bank the_voice_bank (
   .xck(AUD_XCK),
   .nRST(nRST),
   .sample_clk(AUD_DACLRCK),
