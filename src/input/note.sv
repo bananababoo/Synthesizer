@@ -50,7 +50,7 @@ module note_input #(
     //Note select
     //Note select
     assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root);
-    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 2)); // root + 1/4 root = 1.25 root
-    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 1)); // root + 1/2 root = 1.5 root
-    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 1) + (root <<< 2) + (root <<< 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
+    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 2)); // root + 1/4 root = 1.25 root
+    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1)); // root + 1/2 root = 1.5 root
+    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1) + (root >>> 2) + (root >>> 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
 endmodule
