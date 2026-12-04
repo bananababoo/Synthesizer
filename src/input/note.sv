@@ -47,10 +47,11 @@ module note_input #(
             end
 
             casez(switches)
-                4'b0001: root = 440; // root
-                4'b0010: root = 392;
-                4'b0100: root = 349;
-                4'b1000: root = 329;
+                4'b0001: root <= 440; // root
+                4'b0010: root <= 392;
+                4'b0100: root <= 349;
+                4'b1000: root <= 329;
+                default: root <= 440;
             endcase
         end
     end
