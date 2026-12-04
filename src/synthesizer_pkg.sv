@@ -4,8 +4,10 @@
 package synthesizer_pkg;
 
   // needs real type for frequency because the division will be done in real, and the result will be rounded to the nearest integer
-  `define CALCULATE_PHASE_INCREMENT(frequency)\
-   32'(longint'((real'(frequency) * (2.0 ** 32) / 48000.0) + 0.5))
+  // freq_hz must be an integer number of Hz
+`define CALCULATE_PHASE_INCREMENT(freq_hz) \
+    32'(((64'(freq_hz) << 32) + 64'd24000) / 64'd48000)
+
 
 endpackage
 
