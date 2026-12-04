@@ -6,15 +6,13 @@ module note_input #(
     input  logic             clk,
     input  logic             n_rst,
     input  logic [3:0]       key_n, // raw key pins, active-low
-    input  logic [3:0]       switches, // switch pins, active-high
     output logic [3:0][31:0] ftw, //ftw[i] = tuning word for button i's voice
     output logic [3:0]       note_on // note_on[i] = 1 while button i is held
 );
 
     localparam  int  CW = $clog2(DEBOUNCE_CYCLES);
     localparam  logic [CW-1:0] LAST = CW'(DEBOUNCE_CYCLES - 1);
-    logic [9:0] root; // root frequency in Hz
-    localparam int root2 = 440; // root frequency in Hz
+    localparam  int root = 440; // A4 frequency in Hz
 
     logic [3:0] sync1, sync2;
 
@@ -35,7 +33,6 @@ module note_input #(
     always_ff @(posedge clk, negedge n_rst) begin
         if(!n_rst) begin
             note_on <= '0;
-            root <= 10'd440;
             for (int i = 0; i<4; i++) count[i] <= '0;
         end else begin
             for (int i=0; i<4; i++) begin
@@ -47,21 +44,13 @@ module note_input #(
                 end else
                     count[i] <= count[i] + 1'b1;
             end
-
-            casez(switches)
-                4'b0001: root <= 10'd440; // root
-                4'b0010: root <= 10'd392;
-                4'b0100: root <= 10'd349;
-                4'b1000: root <= 10'd329;
-                default: root <= 10'd440;
-            endcase
         end
     end
 
     //Note select
     //Note select
-    assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root2);
-    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >>> 2)); // root + 1/4 root = 1.25 root
-    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >>> 1)); // root + 1/2 root = 1.5 root
-    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >>> 1) + (root2 >>> 2) + (root2 >>> 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
+    assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root);
+    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 2)); // root + 1/4 root = 1.25 root
+    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 1)); // root + 1/2 root = 1.5 root
+    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root <<< 1) + (root <<< 2) + (root <<< 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
 endmodule
