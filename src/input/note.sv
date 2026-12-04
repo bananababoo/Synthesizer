@@ -14,6 +14,7 @@ module note_input #(
     localparam  int  CW = $clog2(DEBOUNCE_CYCLES);
     localparam  logic [CW-1:0] LAST = CW'(DEBOUNCE_CYCLES - 1);
     logic [9:0] root; // root frequency in Hz
+    localparam int root2 = 440; // root frequency in Hz
 
     logic [3:0] sync1, sync2;
 
@@ -59,8 +60,8 @@ module note_input #(
 
     //Note select
     //Note select
-    assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root);
-    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root + (root >> 2)); // root + 1/4 root = 1.25 root
-    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root + (root >> 1)); // root + 1/2 root = 1.5 root
-    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root >> 1) + (root >> 2) + (root >> 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
+    assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root2);
+    assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >> 2)); // root + 1/4 root = 1.25 root
+    assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >> 1)); // root + 1/2 root = 1.5 root
+    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root2 + (root2 >> 1) + (root2 >> 2) + (root2 >> 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
 endmodule
