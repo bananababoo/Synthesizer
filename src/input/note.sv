@@ -6,13 +6,14 @@ module note_input #(
     input  logic             clk,
     input  logic             n_rst,
     input  logic [3:0]       key_n, // raw key pins, active-low
+    input  logic [3:0]       tone_sw, // tone switch pins, active-high
     output logic [3:0][31:0] ftw, //ftw[i] = tuning word for button i's voice
     output logic [3:0]       note_on // note_on[i] = 1 while button i is held
 );
 
     localparam  int  CW = $clog2(DEBOUNCE_CYCLES);
     localparam  logic [CW-1:0] LAST = CW'(DEBOUNCE_CYCLES - 1);
-    localparam  int root = 440; // A4 frequency in Hz
+    logic [31:0] root = 440; // A4 frequency in Hz
 
     logic [3:0] sync1, sync2;
 
@@ -45,6 +46,13 @@ module note_input #(
                     count[i] <= count[i] + 1'b1;
             end
         end
+        casez(tone_sw)
+            4'b0001: root = 440; // A4
+            4'b0010: root = 392; // G4
+            4'b0100: root = 349; // F4
+            4'b1000: root = 330; // E4
+            default: root = 440; // A4
+        endcase
     end
 
     //Note select
