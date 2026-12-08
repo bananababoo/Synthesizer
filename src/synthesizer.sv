@@ -15,6 +15,7 @@ module synthesizer (
 
   input logic LFO_SWITCH,
   input logic [3:0] TONE_SWITCH,
+  input logic [2:0] CHORD_SWITCH,
   input logic [3:0] KEY,
   output logic [1:0] KEY_OUT_TEST
 );
@@ -55,6 +56,7 @@ note_input button_input (
   .n_rst(nRST),
   .key_n(KEY),
   .tone_sw(TONE_SWITCH),
+  .chord_sw(CHORD_SWITCH),
   .ftw(ftw),
   .note_on(note_en)
 );

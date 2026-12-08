@@ -7,7 +7,7 @@ module note_input #(
     input  logic             n_rst,
     input  logic [3:0]       key_n, // raw key pins, active-low
     input  logic [3:0]       tone_sw, // tone switch pins, active-high
-    input  logic [2:0]       chord_select, // lfo switch pins, active-high
+    input  logic [2:0]       chord_sw, // lfo switch pins, active-high
     output logic [3:0][31:0] ftw, //ftw[i] = tuning word for button i's voice
     output logic [3:0]       note_on // note_on[i] = 1 while button i is held
 );
@@ -59,7 +59,7 @@ module note_input #(
     always_comb begin
         //Note select
     //Note select
-    case (chord_select) 
+    case (chord_sw) 
         3'b000: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + root + (root >>> 2));
         3'b001: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + root);
         3'b011: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1) + (root >>> 2) + (root >>> 3));
