@@ -1,6 +1,9 @@
 `timescale 1ns/1ps
 `include "synthesizer_pkg.sv"
 
+// Testbench for the low frequency oscillator (LFO) module.
+// Dosn't work cause we restructured stuff to use the voice_bank module instead of the lfo module directly.
+
 module tb_lfo;
 
   logic clk;

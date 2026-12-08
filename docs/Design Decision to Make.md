@@ -11,6 +11,6 @@ We could do 24 bits for even finer steps but I doubt our project would need the 
 
 ### Which Audio Interface Mode do we use?  Right justified, Left justified, I2S, DSP mode?
 
-DSP Mode B is the best choice because we don't need to keep track of the state for waiting the 1 bit, and we only use the rising edge of LRC.  If we want stereo and or panning, DSP mode B will be simpler code wise, because we consider the left and right to be one contigous stream of bits (even if the internal representation is 2 seperate channels), and can put it into a single register to shift out.  Left justified can also this stereo, and will potentially easier to debug on a logic analyzer, because the channels are seperated. However, because DSP Mode B is overall simpler to code, meaning there is less room for error, we will use it.
+DSP mode A will be simpler code wise, because we consider the left and right to be one contigous stream of bits (even if the internal representation is 2 seperate channels), and can put it into a single register to shift out.  Left justified can also this stereo, and will potentially easier to debug on a logic analyzer, because the channels are seperated. However, because DSP Mode A is overall simpler to code, meaning there is less room for error, we will use it.
 
 For more info on the available audio interfaces see [here](why/Audio%20Interface%20Mode.md).

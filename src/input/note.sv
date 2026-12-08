@@ -7,6 +7,7 @@ module note_input #(
     input  logic             n_rst,
     input  logic [3:0]       key_n, // raw key pins, active-low
     input  logic [3:0]       tone_sw, // tone switch pins, active-high
+    input  logic [2:0]       chord_select, // lfo switch pins, active-high
     output logic [3:0][31:0] ftw, //ftw[i] = tuning word for button i's voice
     output logic [3:0]       note_on // note_on[i] = 1 while button i is held
 );
@@ -47,18 +48,29 @@ module note_input #(
             end
         end
         casez(tone_sw)
-            4'b0001: root = 440; // A4
-            4'b0010: root = 392; // G4
-            4'b0100: root = 349; // F4
-            4'b1000: root = 330; // E4
+            4'b0001: root = 392; // G4
+            4'b0010: root = 349; // F4
+            4'b0100: root = 330; // E4
+            4'b1000: root = 294;
             default: root = 440; // A4
         endcase
     end
 
+    always_comb begin
+        //Note select
     //Note select
-    //Note select
+    case (chord_select) 
+        3'b000: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + root + (root >>> 2));
+        3'b001: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + root);
+        3'b011: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1) + (root >>> 2) + (root >>> 3));
+        default: ftw[3] = `CALCULATE_PHASE_INCREMENT(root + root + (root >>> 2));
+    endcase
+    
+    end
+
     assign ftw[0] = `CALCULATE_PHASE_INCREMENT(root);
     assign ftw[1] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 2)); // root + 1/4 root = 1.25 root
     assign ftw[2] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1)); // root + 1/2 root = 1.5 root
-    assign ftw[3] = `CALCULATE_PHASE_INCREMENT(root + (root >>> 1) + (root >>> 2) + (root >>> 3)); // root + 1/2 root + 1/4 root + 1/8 root = 15/8 root
+    
+    
 endmodule
