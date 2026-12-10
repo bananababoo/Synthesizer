@@ -9,6 +9,11 @@ package synthesizer_pkg;
     32'(((64'(freq_hz) << 32) + 64'd24000) / 64'd48000)
 
 
+// freq_x256 is frequency in Hz multiplied by 256 (8 fractional bits)
+`define CALCULATE_PHASE_INCREMENT_Q8(freq_x256) \
+    32'(((64'(freq_x256) << 24) + 64'd24000) / 64'd48000)
+
+
 endpackage
 
 `endif
