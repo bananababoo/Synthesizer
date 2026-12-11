@@ -4,12 +4,15 @@ db/*
 incremental_db/*
 output_files/*
 simulation/*
+ip/clock/
+
 
 qrun.out/*
 qrun.log
 
 obj_dir/*
 graybox_tmp
+greybox_tmp
 
 db/synthesizer.db_info
 
@@ -22,4 +25,9 @@ transcript
 synthesizer_nativelink_simulation.rpt
 *.fst
 *_work/
+*.qws
+*.qdf
+*.vcd
+*.fst
+*.log
 *.qws
